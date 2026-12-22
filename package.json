@@ -1,6 +1,6 @@
 {
   "name": "pet-vital-signs",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Vet-reviewed normal vital signs for companion animals + age/weight/BCS reference",
   "type": "module",
   "main": "data/vital-signs.json",

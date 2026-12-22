@@ -53,6 +53,13 @@ const bcs = w.body_condition_score ?? [];
 if (bcs.length !== 9) err(`body_condition_score: expected 9 rows, got ${bcs.length}`);
 for (const row of bcs) biLang(row, `bcs ${row.score}`, "description", 15);
 
+// "complete" while some rows are still "reference" is what 1.0.0 claimed by mistake; changelog is newest first.
+for (const [name, d, rows] of [["vital-signs", v, v.vitals], ["age-weight", w, w.healthy_weight]]) {
+	if (d.meta?.changelog?.[0]?.version !== d.meta?.version) err(`${name}: meta.changelog[0] must describe meta.version`);
+	const signed = (rows ?? []).every((r) => r.evidence === "clinic-reviewed");
+	if ((d.meta?.review_status === "complete") !== signed) err(`${name}: review_status "${d.meta?.review_status}" does not match row evidence`);
+}
+
 if (errors.length) {
 	console.error("FAILED:\n" + errors.map((e) => "  - " + e).join("\n"));
 	process.exit(1);

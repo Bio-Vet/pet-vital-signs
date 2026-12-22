@@ -6,15 +6,20 @@ size group and life stage, with red-flag thresholds ("this reading means go
 to the clinic"). Plus a second table: pet-to-human age conversion, healthy
 weight ranges and the 9-point Body Condition Score scale.
 
-> **Status: 1.0.0 — vet-reviewed.** Exotic species (rabbit, guinea
-> pig, chinchilla, Syrian and dwarf hamsters, rat, ferret, budgerigar,
-> cockatiel, Horsfield's tortoise, red-eared slider) follow the reference
-> table signed by the chief veterinarian of the BioVet clinic network
+> **Status: 1.0.1 — vet-reviewed, two gaps named below.** Exotic
+> species (rabbit, guinea pig, chinchilla, Syrian and dwarf hamsters,
+> rat, ferret, budgerigar, cockatiel, Horsfield's tortoise, red-eared
+> slider) follow the reference table signed by the chief veterinarian of
+> the BioVet clinic network
 > (Moscow, 24/7) on **2026-09-20**; dog and cat rows, healthy weights,
 > age conversion and the BCS scale were signed off by BioVet
-> veterinarians on **2026-11-24**. Every row carries
-> `"evidence": "clinic-reviewed"`. Where the vets give only an upper
-> limit (adult cat resting respiratory rate: up to 30), `normal_min` is `null`.
+> veterinarians on **2026-11-24**. These rows carry
+> `"evidence": "clinic-reviewed"` — 57 of 60 vital signs and 17 of 19
+> healthy weights. Not signed off yet, marked `"evidence": "reference"`:
+> the three large-parrot rows (African grey, amazon, cockatoo, macaw) and
+> the weights of dwarf and medium rabbit breeds. Where the vets give only
+> an upper limit (adult cat resting respiratory rate: up to 30),
+> `normal_min` is `null`.
 
 Normal vital signs for pets exist only as PDFs and posters. Every pet app
 that wants to answer "is my dog's heart rate normal?" hardcodes its own
@@ -49,6 +54,9 @@ individual variation matter. When in doubt, call a veterinarian.
 
 ## Live use
 
-These numbers power the pet-owner tools at [bio.vet](https://bio.vet)
-(symptom triage, first-visit guide). Related datasets:
+These numbers power the vital-signs checker at
+[bio.vet/normy-pitomtsa](https://bio.vet/normy-pitomtsa/) and the pet age
+calculator at [bio.vet/vozrast-pitomtsa](https://bio.vet/vozrast-pitomtsa/)
+(both in Russian). Related datasets:
+[pet-symptom-triage](https://github.com/Bio-Vet/pet-symptom-triage),
 [pet-food-safety](https://github.com/Bio-Vet/pet-food-safety).

@@ -1,19 +1,24 @@
 {
  "meta": {
   "name": "pet-age-weight-reference",
-  "description": "Reference tables: pet-to-human age conversion (dogs by size group, cats), healthy weight ranges by species and size group, and the 9-point WSAVA body condition score — 1.0.0: all tables signed off by BioVet veterinarians (exotic weights 2026-09-20; dog and cat weights, age conversion and the body condition score 2026-11-24).",
-  "version": "1.0.0",
+  "description": "Reference tables: pet-to-human age conversion (dogs by size group, cats), healthy weight ranges by species and size group, and the 9-point WSAVA body condition score. Signed off by BioVet veterinarians (exotic weights 2026-09-20; dog and cat weights, age conversion and the body condition score 2026-11-24), except two rabbit weight rows — dwarf and medium breeds — which are published reference values: see `evidence` on every weight row.",
+  "version": "1.0.1",
   "license": "CC-BY-4.0",
   "attribution": "BioVet veterinary clinic network, Moscow — https://bio.vet",
   "reviewed_by": "Exotic species — chief veterinarian of the BioVet clinic network, 2026-09-20 (rabbit, guinea pig, chinchilla, Syrian and dwarf hamsters, rat, ferret, budgerigar, cockatiel, Horsfield's tortoise, red-eared slider). Dogs and cats — veterinarians of the BioVet clinic network, 2026-11-24 (review pack 33).",
   "last_review": "2026-11-24",
   "disclaimer": "Reference ranges for healthy resting adult animals unless stated otherwise. Individual variation is normal; a single reading outside the range is not a diagnosis. Educational data — not a substitute for veterinary examination.",
-  "review_status": "complete",
+  "review_status": "partial",
   "evidence_levels": {
    "clinic-reviewed": "value signed off by BioVet veterinarians",
    "reference": "compiled from published veterinary references, clinic sign-off pending"
   },
   "changelog": [
+   {
+    "version": "1.0.1",
+    "date": "2026-12-23",
+    "changes": "Corrected: 1.0.0 said that all tables were signed off. 17 of the 19 healthy-weight rows are; the dwarf and medium rabbit rows were and remain `evidence: reference`, so review_status is now \"partial\". Healthy-weight sources: the signed BioVet table of exotic pets added, two pages that hold no weights replaced (Merck on rats, Cornell on obesity in cats), LafeberVet sheets for budgerigar and cockatiel added, a dead American Kennel Club link replaced. The note on rats gives the signed weight of males, 400–650 g (was 450–650 g). No range changed."
+   },
    {
     "version": "1.0.0",
     "date": "2026-11-24",
@@ -563,8 +568,8 @@
    "min_kg": 0.25,
    "max_kg": 0.65,
    "note": {
-    "en": "Strong sex difference: males typically 450–650 g, females 250–450 g. Older males readily lay down abdominal fat; switch treats to vegetables and increase climbing space before restricting food.",
-    "ru": "Выражен половой диморфизм: самцы обычно 450–650 г, самки — 250–450 г. Возрастные самцы легко нагуливают жир на животе; сначала замените лакомства овощами и добавьте лазанья, а не урезайте корм."
+    "en": "Strong sex difference: males typically 400–650 g, females 250–450 g. Older males readily lay down abdominal fat; switch treats to vegetables and increase climbing space before restricting food.",
+    "ru": "Выражен половой диморфизм: самцы обычно 400–650 г, самки — 250–450 г. Возрастные самцы легко нагуливают жир на животе; сначала замените лакомства овощами и добавьте лазанья, а не урезайте корм."
    },
    "evidence": "clinic-reviewed"
   },
@@ -685,8 +690,12 @@
  ],
  "healthy_weight_sources": [
   {
-   "title": "American Kennel Club — Breed Weight Chart",
-   "url": "https://www.akc.org/expert-advice/dog-breeds/breed-weight-chart/"
+   "title": "BioVet — Физиологические нормы экзотических питомцев (таблица подписана главным врачом сети 20.09.2026)",
+   "url": "https://bio.vet/wiki/normy/fiziologicheskie-normy-ekzotov/"
+  },
+  {
+   "title": "American Kennel Club — Dog Breed Weight Chart",
+   "url": "https://www.akc.org/expert-advice/nutrition/dog-breed-weight-chart/"
   },
   {
    "title": "Merck Veterinary Manual (pet owner edition) — Description and Physical Characteristics of Rabbits",
@@ -705,16 +714,24 @@
    "url": "https://www.merckvetmanual.com/all-other-pets/hamsters/description-and-physical-characteristics-of-hamsters"
   },
   {
-   "title": "Merck Veterinary Manual (pet owner edition) — Description and Physical Characteristics of Rats",
-   "url": "https://www.merckvetmanual.com/all-other-pets/rats/description-and-physical-characteristics-of-rats"
+   "title": "LafeberVet — Basic Information Sheet: Rat",
+   "url": "https://lafeber.com/vet/basic-information-for-rats/"
   },
   {
    "title": "Merck Veterinary Manual (pet owner edition) — Description and Physical Characteristics of Chinchillas",
    "url": "https://www.merckvetmanual.com/all-other-pets/chinchillas/description-and-physical-characteristics-of-chinchillas"
   },
   {
-   "title": "Cornell Feline Health Center — Obesity",
-   "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/obesity"
+   "title": "PetMD — What's the Average Healthy Cat Weight? (written and reviewed by veterinarians)",
+   "url": "https://www.petmd.com/cat/general-health/average-weight-cats"
+  },
+  {
+   "title": "LafeberVet — Basic Information Sheet: Parakeet",
+   "url": "https://lafeber.com/vet/basic-information-sheet-for-the-parakeet/"
+  },
+  {
+   "title": "LafeberVet — Basic Information Sheet: Cockatiel",
+   "url": "https://lafeber.com/vet/basic-information-sheet-for-the-cockatiel/"
   }
  ],
  "body_condition_score": [
